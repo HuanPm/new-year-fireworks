@@ -3,29 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>跨年烟火 · 2027</title>
+<title>小惠老婆 · 羊年新年快乐 🐑</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { height:100%; overflow:hidden; background:#050816; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
+  html,body { height:100%; overflow:hidden; background:#0a0716; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
   #sky { position:fixed; inset:0; display:block; cursor:pointer; }
   .overlay { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; text-align:center; padding:24px; }
-  h1 { color:#fff; font-size:clamp(34px,8vw,76px); letter-spacing:.18em; text-shadow:0 0 24px rgba(255,190,80,.85),0 0 60px rgba(255,90,160,.5); }
-  .sub { margin-top:12px; color:rgba(255,255,255,.82); font-size:clamp(14px,3.4vw,20px); letter-spacing:.3em; }
-  #countdown { margin-top:22px; color:#ffd98a; font-size:clamp(20px,5vw,38px); font-variant-numeric:tabular-nums; letter-spacing:.12em; text-shadow:0 0 18px rgba(255,190,80,.7); }
-  .hint { position:fixed; left:0; right:0; bottom:26px; text-align:center; color:rgba(255,255,255,.55); font-size:14px; letter-spacing:.2em; pointer-events:none; }
-  button { pointer-events:auto; margin-top:28px; border:1px solid rgba(255,217,138,.7); background:rgba(255,190,80,.12); color:#ffe9bb; padding:12px 30px; border-radius:999px; font-size:16px; letter-spacing:.25em; cursor:pointer; backdrop-filter:blur(4px); }
+  .sheep { font-size:clamp(52px,13vw,92px); animation:bounce 1.6s ease-in-out infinite; filter:drop-shadow(0 0 22px rgba(255,205,120,.65)); }
+  @keyframes bounce { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-14px) rotate(3deg)} }
+  h1 { margin-top:8px; color:#fff; font-size:clamp(30px,7.6vw,68px); letter-spacing:.14em; text-shadow:0 0 24px rgba(255,190,80,.9),0 0 60px rgba(255,90,160,.55); }
+  .sub { margin-top:12px; color:rgba(255,235,205,.92); font-size:clamp(15px,3.8vw,22px); letter-spacing:.22em; }
+  #countdown { margin-top:20px; color:#ffd98a; font-size:clamp(22px,5.6vw,42px); font-variant-numeric:tabular-nums; letter-spacing:.1em; text-shadow:0 0 18px rgba(255,190,80,.75); }
+  .hint { position:fixed; left:0; right:0; bottom:24px; text-align:center; color:rgba(255,255,255,.55); font-size:14px; letter-spacing:.2em; pointer-events:none; }
+  button { pointer-events:auto; margin-top:26px; border:1px solid rgba(255,217,138,.75); background:rgba(255,190,80,.14); color:#ffe9bb; padding:12px 30px; border-radius:999px; font-size:16px; letter-spacing:.22em; cursor:pointer; backdrop-filter:blur(4px); }
   button:active { transform:scale(.97); }
+  #gift { display:none; font-size:clamp(84px,22vw,150px); cursor:pointer; pointer-events:auto; animation:wiggle 1s ease-in-out infinite; filter:drop-shadow(0 0 34px rgba(255,120,170,.8)); }
+  @keyframes wiggle { 0%,100%{transform:rotate(-4deg) scale(1)} 50%{transform:rotate(4deg) scale(1.07)} }
+  #giftText { display:none; margin-top:10px; color:#ffe9bb; font-size:clamp(17px,4.4vw,24px); letter-spacing:.24em; }
+  #blessings { display:none; pointer-events:auto; max-width:min(92vw,560px); max-height:72vh; overflow-y:auto; background:rgba(28,16,44,.78); border:1px solid rgba(255,205,130,.55); border-radius:22px; padding:26px 24px; backdrop-filter:blur(8px); box-shadow:0 0 44px rgba(255,120,170,.35); }
+  #blessings h2 { color:#ffd98a; font-size:clamp(22px,5.6vw,32px); letter-spacing:.16em; margin-bottom:16px; }
+  #blessings p { color:#fff3df; font-size:clamp(15px,4vw,19px); line-height:1.9; letter-spacing:.06em; margin:10px 0; }
+  #blessings .sign { margin-top:18px; color:#ffb7d1; }
+  #peek { position:fixed; right:14px; bottom:52px; margin:0; padding:6px 14px; font-size:12px; letter-spacing:.12em; opacity:.55; }
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
 <div class="overlay">
-  <h1>2027 新年快乐</h1>
-  <div class="sub">愿新的一年，平安顺遂，所愿皆成</div>
-  <div id="countdown"></div>
-  <button id="launch">放一轮烟火</button>
+  <div id="main">
+    <div class="sheep">🐑</div>
+    <h1>小惠老婆<br>羊年新年快乐</h1>
+    <div class="sub">属羊的你，今年是你的本命年<br>喜气羊羊 · 羊羊得意 · 三羊开泰</div>
+    <div id="countdown"></div>
+    <button id="launch">放一轮烟火 🎆</button>
+  </div>
+  <div id="gift">🎁</div>
+  <div id="giftText">小惠老婆，点开你的大礼包</div>
+  <div id="blessings">
+    <h2>🐑 给小惠老婆的祝福大礼包 🐑</h2>
+    <p>新年快乐，我的小惠老婆。</p>
+    <p>今年是你的本命羊年，愿你喜气羊羊、羊羊得意，好运像小羊一样蹦蹦跳跳地跑向你，挡都挡不住。</p>
+    <p>愿你身体健康，吃得香、睡得甜，烦恼少一点，笑容多一点；累的时候有我靠，想撒娇的时候我都在。</p>
+    <p>愿你工作顺顺利利，付出都有回报；愿你想要的都得到，得到的都值得。</p>
+    <p>愿我们新的一年一起吃很多顿好吃的、去想去的地方、看很多场烟火，把平凡的日子过成值得纪念的样子。</p>
+    <p>本命年要穿红、要开心、要被好好疼。这一年，我负责疼你，你负责开心，好不好？</p>
+    <p>羊眉吐气，前程似锦；岁岁平安，年年有我。</p>
+    <p class="sign">—— 爱你的我 ❤️</p>
+    <button id="more">再放一轮烟火 🎆</button>
+  </div>
 </div>
 <div class="hint">点击任意处，也能放烟火</div>
+<button id="peek">偷看礼包</button>
 <script>
 const canvas = document.getElementById('sky');
 const ctx = canvas.getContext('2d');
@@ -41,7 +69,7 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
-const COLORS = ['#ffd166','#ff6b9d','#7bf1a8','#6bcbff','#c792ff','#ff9f68','#ffffff'];
+const COLORS = ['#ffd166','#ff6b9d','#ffb7d1','#7bf1a8','#6bcbff','#c792ff','#ffffff'];
 const rockets = [], sparks = [];
 function launch(x) {
   rockets.push({
@@ -62,7 +90,7 @@ function explode(r) {
   }
 }
 function frame(t) {
-  ctx.fillStyle = 'rgba(5,8,22,0.22)';
+  ctx.fillStyle = 'rgba(10,7,22,0.22)';
   ctx.fillRect(0,0,W,H);
   for (const s of stars) {
     ctx.globalAlpha = 0.35 + 0.35*Math.sin(t/700 + s.tw);
@@ -92,23 +120,39 @@ requestAnimationFrame(frame);
 
 function volley(n=7) { for (let i=0;i<n;i++) setTimeout(launch, i*220); }
 document.getElementById('launch').addEventListener('click', e => { e.stopPropagation(); volley(9); });
-addEventListener('pointerdown', e => launch(e.clientX*devicePixelRatio));
+document.getElementById('more').addEventListener('click', e => { e.stopPropagation(); volley(12); });
+addEventListener('pointerdown', e => {
+  if (e.target.closest('button') || e.target.id === 'gift' || e.target.closest('#blessings')) return;
+  launch(e.clientX*devicePixelRatio);
+});
 volley(5);
 setInterval(() => { if (Math.random() < 0.75) launch(); }, 1600);
 
 const cd = document.getElementById('countdown');
 let celebrated = false;
+function showGift() {
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('gift').style.display = 'block';
+  document.getElementById('giftText').style.display = 'block';
+  volley(16);
+}
+document.getElementById('gift').addEventListener('click', () => {
+  document.getElementById('gift').style.display = 'none';
+  document.getElementById('giftText').style.display = 'none';
+  document.getElementById('blessings').style.display = 'block';
+  volley(14);
+});
+document.getElementById('peek').addEventListener('click', e => { e.stopPropagation(); showGift(); });
 function tick() {
   const now = new Date();
-  const midnight = new Date(now.getFullYear()+ (now.getMonth()===11 && now.getDate()===31 ? 1 : 0), 0, 1);
-  let diff = midnight - now;
+  const midnight = new Date(now.getFullYear()+1, 0, 1);
+  const diff = midnight - now;
   if (diff <= 0) {
-    cd.textContent = '🎆 新年快乐 🎆';
-    if (!celebrated) { celebrated = true; volley(16); }
+    if (!celebrated) { celebrated = true; showGift(); }
     return;
   }
   const h = Math.floor(diff/3.6e6), m = Math.floor(diff%3.6e6/6e4), s = Math.floor(diff%6e4/1e3);
-  cd.textContent = '距新年 ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  cd.textContent = '距羊年 ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
   if (diff < 11000 && s <= 10 && s > 0) launch();
 }
 tick(); setInterval(tick, 500);
