@@ -24,17 +24,37 @@
   #blessings h2 { color:#ffd98a; font-size:clamp(22px,5.6vw,32px); letter-spacing:.16em; margin-bottom:16px; }
   #blessings p { color:#fff3df; font-size:clamp(15px,4vw,19px); line-height:1.9; letter-spacing:.06em; margin:10px 0; }
   #blessings .sign { margin-top:18px; color:#ffb7d1; }
+  .sheep { cursor:pointer; pointer-events:auto; }
+  #bubble { min-height:28px; margin-top:6px; color:#ffe9bb; font-size:clamp(15px,4vw,20px); letter-spacing:.14em; text-shadow:0 0 14px rgba(255,150,190,.8); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; pointer-events:auto; }
+  .row button { margin-top:16px; }
+  #wishBox { margin-top:18px; display:flex; gap:8px; justify-content:center; pointer-events:auto; flex-wrap:wrap; }
+  #wishInput { width:min(64vw,300px); padding:11px 16px; border-radius:999px; border:1px solid rgba(255,217,138,.6); background:rgba(255,255,255,.1); color:#fff; font-size:15px; outline:none; text-align:center; }
+  #wishInput::placeholder { color:rgba(255,255,255,.55); }
+  #wishBtn { margin-top:0; }
+  .floatHeart { position:fixed; pointer-events:none; font-size:26px; animation:floatUp 2.2s ease-out forwards; z-index:5; }
+  @keyframes floatUp { 0%{transform:translateY(0) scale(.7); opacity:1} 100%{transform:translateY(-46vh) scale(1.25) rotate(14deg); opacity:0} }
+  .wishStar { position:fixed; pointer-events:none; color:#ffe9bb; font-size:16px; letter-spacing:.1em; text-shadow:0 0 14px rgba(255,205,120,.95); animation:wishUp 4s ease-out forwards; z-index:5; white-space:nowrap; }
+  @keyframes wishUp { 0%{transform:translateY(0); opacity:1} 100%{transform:translateY(-58vh); opacity:0} }
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
 <div class="overlay">
   <div id="main">
-    <div class="sheep">🐑</div>
+    <div class="sheep" id="sheep">🐑</div>
+    <div id="bubble">点点小羊，它有话跟你说</div>
     <h1>小惠老婆<br>羊年新年快乐</h1>
     <div class="sub">属羊的你，今年是你的本命年<br>喜气羊羊 · 羊羊得意 · 三羊开泰</div>
     <div id="countdown"></div>
-    <button id="launch">放一轮烟火 🎆</button>
+    <div class="row">
+      <button id="launch">放一轮烟火 🎆</button>
+      <button id="hearts">下爱心雨 💗</button>
+    </div>
+    <div id="wishBox">
+      <input id="wishInput" maxlength="24" placeholder="写下你的新年愿望">
+      <button id="wishBtn">放上天 ⭐</button>
+    </div>
   </div>
   <div id="gift">🎁</div>
   <div id="giftText">小惠老婆，点开你的大礼包</div>
@@ -125,6 +145,54 @@ addEventListener('pointerdown', e => {
 });
 volley(5);
 setInterval(() => { if (Math.random() < 0.75) launch(); }, 1600);
+
+const phrases = [
+  '咩~ 小惠老婆，本命年快乐！',
+  '咩咩！今年好运都归你 🐑',
+  '点我干嘛，想我啦？💗',
+  '喜气羊羊，羊羊得意！',
+  '倒数完有大礼包，要等跨年哦 🎁',
+  '三羊开泰，岁岁平安 ✨',
+  '咩~ 爱你，不止今年 ❤️'
+];
+let phraseIdx = 0;
+document.getElementById('sheep').addEventListener('click', e => {
+  e.stopPropagation();
+  document.getElementById('bubble').textContent = phrases[phraseIdx++ % phrases.length];
+  for (let i=0;i<8;i++) spawnHeart(e.clientX + (Math.random()-0.5)*90, e.clientY);
+  launch(e.clientX*devicePixelRatio);
+});
+function spawnHeart(x, y) {
+  const el = document.createElement('div');
+  el.className = 'floatHeart';
+  el.textContent = ['💗','💖','❤️','🐑','✨'][Math.floor(Math.random()*5)];
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2300);
+}
+document.getElementById('hearts').addEventListener('click', e => {
+  e.stopPropagation();
+  for (let i=0;i<26;i++) setTimeout(() => spawnHeart(Math.random()*innerWidth, innerHeight*0.92), i*90);
+  volley(5);
+});
+function sendWish() {
+  const input = document.getElementById('wishInput');
+  const text = input.value.trim();
+  if (!text) { document.getElementById('bubble').textContent = '先写下愿望，再放上天 ⭐'; return; }
+  const el = document.createElement('div');
+  el.className = 'wishStar';
+  el.textContent = '⭐ ' + text;
+  el.style.left = Math.max(10, innerWidth/2 - text.length*9) + 'px';
+  el.style.top = innerHeight*0.78 + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4100);
+  document.getElementById('bubble').textContent = '愿望收到啦，羊年一定实现 🐑';
+  input.value = '';
+  volley(4);
+}
+document.getElementById('wishBtn').addEventListener('click', e => { e.stopPropagation(); sendWish(); });
+document.getElementById('wishInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendWish(); });
+document.getElementById('wishInput').addEventListener('pointerdown', e => e.stopPropagation());
 
 const cd = document.getElementById('countdown');
 let celebrated = false;
