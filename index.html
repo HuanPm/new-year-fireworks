@@ -24,7 +24,6 @@
   #blessings h2 { color:#ffd98a; font-size:clamp(22px,5.6vw,32px); letter-spacing:.16em; margin-bottom:16px; }
   #blessings p { color:#fff3df; font-size:clamp(15px,4vw,19px); line-height:1.9; letter-spacing:.06em; margin:10px 0; }
   #blessings .sign { margin-top:18px; color:#ffb7d1; }
-  #peek { position:fixed; right:14px; bottom:52px; margin:0; padding:6px 14px; font-size:12px; letter-spacing:.12em; opacity:.55; }
 </style>
 </head>
 <body>
@@ -53,7 +52,6 @@
   </div>
 </div>
 <div class="hint">点击任意处，也能放烟火</div>
-<button id="peek">偷看礼包</button>
 <script>
 const canvas = document.getElementById('sky');
 const ctx = canvas.getContext('2d');
@@ -142,7 +140,6 @@ document.getElementById('gift').addEventListener('click', () => {
   document.getElementById('blessings').style.display = 'block';
   volley(14);
 });
-document.getElementById('peek').addEventListener('click', e => { e.stopPropagation(); showGift(); });
 function tick() {
   const now = new Date();
   const midnight = new Date(now.getFullYear()+1, 0, 1);
